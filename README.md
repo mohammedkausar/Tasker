@@ -1,73 +1,59 @@
-# React + TypeScript + Vite
+# Tasker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple Todo app built to learn and understand core React concepts hands-on.
 
-Currently, two official plugins are available:
+## Why this project?
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This project was not built to be a production app. It was built to understand how React actually works — state, props, component communication, context, and side effects — by applying each concept in a real, working app rather than just reading about them.
 
-## React Compiler
+Concepts practised through this project:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `useState` — managing primitive values, objects, and arrays
+- Immutable state updates — using spread and filter instead of mutating state directly
+- Lifting state up — sharing state between components through props and callbacks
+- Conditional rendering — showing and hiding UI based on state
+- `useEffect` — running side effects, auto-dismissing toast notifications
+- `useContext` — sharing toast state across components without prop drilling
+- Framer Motion — animating list items on enter, exit, and layout shift
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS v4
+- Framer Motion
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Features
+
+- Add a task
+- Edit a task inline
+- Remove a task
+- Animated row enter, exit, and layout transitions via Framer Motion
+- Toast notifications on add, edit, and remove — auto dismisses after 3 seconds
+
+---
+
+## Run locally
+
+**Prerequisites:** Node.js installed on your machine.
+
+```bash
+# Clone the repo
+git clone https://github.com/your-username/Tasker.git
+
+# Move into the project folder
+cd Tasker
+
+# Install dependencies
+npm install
+
+# Start the dev server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Open `http://localhost:5173` in your browser.
